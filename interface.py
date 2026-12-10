@@ -25,7 +25,8 @@ class Interface:
             "1 - Cadastrar Evento\n"
             "2 - Listar Eventos\n"
             "3 - Detalhar Evento\n"
-            "4 - Listar Usuários Cadastrados\n"
+            "4 - Cadastrar Usuário\n"
+            "5 - Listar Usuários Cadastrados\n"
             "-----------------------\n"
             "Opção: "
         ),
@@ -67,23 +68,25 @@ class Interface:
         while (opcao := int(input(self._menu["sessao"]))) != 0:
 
             if opcao == 1:
-                senha = input("Senha do administrador: ")
-                
-                if self._senha == senha:
+                if self._autorizar_administrador():
                     self._menu_administrador()
-                else:
-                    print("Senha inválida.")
 
             elif opcao == 2:
                 codigo = int(input("Código do participante: "))
+                participante = self._participantes.buscar_participante(codigo)
                 
-                if not self._participantes._id_existe(codigo):
-                    if int(input(self._menu["cadastro"])):
-                        novo_participante = Participante(codigo, input("Nome: "), input("Email: "), input("Telefone: "))
-                        self._participantes.cadastrar_participante(novo_participante)
-                    else:
+                if participante is None:
+                    if int(input(self._menu["cadastro"])) != 1:
                         continue
-                self._menu_participante()
+
+                    if not self._autorizar_administrador():
+                        continue
+
+                    self._cadastrar_participante(codigo)
+                    participante = self._participantes.buscar_participante(codigo)
+
+                if participante is not None:
+                    self._menu_participante(participante)
 
     def _menu_administrador(self) -> None:
         while (opcao := int(input(self._menu["adm"]))) != 0:
@@ -114,10 +117,13 @@ class Interface:
                 print(f"\n{detalhes}")
 
             elif opcao == 4:
+                self._cadastrar_participante()
+
+            elif opcao == 5:
                 print("\n-----Participantes-----")
                 print(self._participantes.listar_participantes())
 
-    def _menu_participante(self) -> None:
+    def _menu_participante(self, participante: Participante) -> None:
         while (opcao := int(input(self._menu["participante"]))) != 0:
 
             if opcao == 1:
@@ -130,3 +136,22 @@ class Interface:
                 detalhes = representacao.replace(f"[{evento.id}]", categoria)
 
                 print(f"\n{detalhes}")
+
+    def _autorizar_administrador(self) -> bool:
+        while (senha := input("Senha do administrador (ou Enter para cancelar): ")) != "":
+            if senha == self._senha:
+                return True
+            
+            print("Senha inválida.")
+        return False
+    
+    def _cadastrar_participante(self, codigo: int | None = None) -> None:
+        id_participante = codigo if codigo is not None else int(input("ID: "))
+        novo_participante = Participante(
+            id_participante,
+            input("Nome: "),
+            input("Email: "),
+            input("Telefone: ")
+        )
+
+        self._participantes.cadastrar_participante(novo_participante)
