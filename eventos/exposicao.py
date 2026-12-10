@@ -1,3 +1,4 @@
+from datetime import date
 from eventos.evento import Evento
 
 
@@ -8,7 +9,7 @@ class Exposicao(Evento):
     def __init__(
         self,
         titulo: str,
-        data_realizacao: str,
+        data_realizacao: date,
         quantidade_salas: int,
         quantidade_obras: int,
         duracao: int = 0,

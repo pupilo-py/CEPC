@@ -1,4 +1,5 @@
 from __future__ import annotations
+from datetime import date
 
 from eventos.evento import Evento
 from eventos.musical import Musical
@@ -53,8 +54,20 @@ class Participante:
     def links_transmissoes(self) -> dict[str, str]:
         return self._links_transmissoes
 
+    def listar_inscricoes(self) -> str:
+        retorno = ""
+        for inscricao in self._inscricoes:
+            retorno += repr(inscricao)
+        return retorno
+
     def realizar_inscricao(self, evento: Evento) -> None:
-        pass
+        self._inscricoes.append(Inscricao(self, evento, date.today()))
 
     def cancelar_inscricao(self, evento: Evento) -> None:
         pass
+
+    def esta_inscrito(self, evento: Evento) -> bool:
+        for inscricao in self._inscricoes:
+            if inscricao.evento.id == evento.id and inscricao.ativa:
+                return True
+        return False

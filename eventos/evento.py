@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from datetime import date
 
 
 class Evento(ABC):
@@ -7,7 +8,7 @@ class Evento(ABC):
     def __init__(
         self,
         titulo: str,
-        data_realizacao: str,
+        data_realizacao: date,
         duracao: int = 0,
         capacidade_maxima: int = 0,
     ) -> None:
@@ -26,6 +27,7 @@ class Evento(ABC):
         retorno += f"Duração: {self._duracao}h\n"
         retorno += f"Lotação: {self._capacidade_maxima} participantes\n"
         retorno += f"Inscrições: {self._numero_inscricoes}\n"
+        retorno += f"Vagas Disponíveis: {self.vagas_disponiveis()}\n"
         return retorno
     
     @property
@@ -37,7 +39,7 @@ class Evento(ABC):
         return self._titulo
 
     @property
-    def data_realizacao(self) -> str:
+    def data_realizacao(self) -> date:
         return self._data_realizacao
 
     @property
@@ -58,6 +60,14 @@ class Evento(ABC):
     def possui_vagas(self) -> bool:
         return self.vagas_disponiveis() > 0
 
+    def incrementar_inscricoes(self) -> None:
+        if self._numero_inscricoes < self._capacidade_maxima:
+            self._numero_inscricoes += 1
+
+    def decrementar_inscricoes(self) -> None:
+        if self._numero_inscricoes > 0:
+            self._numero_inscricoes -= 1
+    
     @abstractmethod
     def estimar_custo(self) -> float:
         pass

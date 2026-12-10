@@ -1,3 +1,4 @@
+from datetime import date
 from eventos.evento import Evento
 from eventos.exposicao import Exposicao
 from eventos.musical import Musical
@@ -46,6 +47,8 @@ class Interface:
             "0 - Sair\n"
             "1 - Listar Eventos\n"
             "2 - Detalhar Evento\n"
+            "3 - Inscrever-se em Evento\n"
+            "4 - Listar Incrições\n"
             "------------------------\n"
             "Opção: "
         ),
@@ -94,13 +97,13 @@ class Interface:
             if opcao == 1:
                 if (tipo_evento :=  int(input(self._menu["eventos"]))) == 1:
 
-                    novo_evento = Exposicao("HSM", "10/12/2027", 6, 12, 4, 40)
+                    novo_evento = Exposicao("HSM", date.today(), 6, 12, 4, 40)
                 
                 elif tipo_evento == 2:
-                    novo_evento = Musical("HSM", "10/12/2027", "POP", 6, input("Link?[Vazio = Não]: "), 3, 40)
+                    novo_evento = Musical("HSM", date.today(), "POP", 6, input("Link?[Vazio = Não]: "), 3, 40)
 
                 elif tipo_evento == 3:
-                    novo_evento = Oficina("HSM", "10/12/2027", "Cinema", "João Victor", 3, 4, 40)
+                    novo_evento = Oficina("HSM", date.today(), "Cinema", "João Victor", 3, 4, 40)
                 
                 self._catalogo.cadastrar_evento(novo_evento)
             
@@ -127,6 +130,7 @@ class Interface:
         while (opcao := int(input(self._menu["participante"]))) != 0:
 
             if opcao == 1:
+                print("\n--------Eventos--------")
                 print(self._catalogo.listar_eventos())
             
             elif opcao == 2:
@@ -134,8 +138,17 @@ class Interface:
                 categoria = evento.__class__.__name__
                 representacao = evento.__repr__()
                 detalhes = representacao.replace(f"[{evento.id}]", categoria)
-
+                print(f"\n--------{categoria}--------")
                 print(f"\n{detalhes}")
+
+            elif opcao == 3:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                if not participante.esta_inscrito(evento) and evento.possui_vagas():
+                    participante.realizar_inscricao(evento)
+
+            elif opcao == 4:
+                print("\n--------Inscrições--------")
+                print(participante.listar_inscricoes())
 
     def _autorizar_administrador(self) -> bool:
         while (senha := input("Senha do administrador (ou Enter para cancelar): ")) != "":

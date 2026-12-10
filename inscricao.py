@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
+from datetime import date
 
 from eventos.evento import Evento
 
@@ -14,7 +15,7 @@ class Inscricao:
         self,
         participante: Participante,
         evento: Evento,
-        data_inscricao: str,
+        data_inscricao: date,
         ativa: bool = True,
     ) -> None:
         
@@ -24,6 +25,15 @@ class Inscricao:
         self._data_inscricao = data_inscricao
         self._ativa = ativa
         Inscricao._contador_id += 1
+        self._evento.incrementar_inscricoes()
+
+    def __repr__(self) -> str:
+        status = "Ativa" if self._ativa else "Cancelada"
+        retorno  = f"\n\nInscrição #{self._id} [{status}]\n"
+        retorno += f"- {self._evento.__class__.__name__}: [{self._evento.id}] {self._evento.titulo}\n"
+        retorno += f"- Participante: [{self._participante.id}] {self._participante.nome}\n"
+        retorno += f"- Data: {self._data_inscricao}"
+        return retorno
 
     @property
     def id(self) -> int:
@@ -38,7 +48,7 @@ class Inscricao:
         return self._evento
 
     @property
-    def data_inscricao(self) -> str:
+    def data_inscricao(self) -> date:
         return self._data_inscricao
 
     @property
@@ -47,3 +57,4 @@ class Inscricao:
 
     def cancelar(self) -> None:
         self._ativa = False
+        self._evento.decrementar_inscricoes()
