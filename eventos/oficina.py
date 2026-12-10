@@ -1,0 +1,43 @@
+from eventos.evento import Evento
+
+
+class Oficina(Evento):
+    _custo_hora_atividade_pratica = 120.0
+
+    def __init__(
+        self,
+        titulo: str,
+        data_realizacao: str,
+        tema: str,
+        nome_instrutor: str,
+        horas_atividades_praticas: int,
+        duracao: int = 0,
+        capacidade_maxima: int = 0,
+    ) -> None:
+        
+        super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
+        self._tema = tema
+        self._nome_instrutor = nome_instrutor
+        self._horas_atividades_praticas = horas_atividades_praticas
+
+    def __repr__(self) -> str:
+        retorno = super().__repr__()
+        retorno += f"Tema: {self._tema}\n"
+        retorno += f"Instrutor: {self._nome_instrutor}\n"
+        retorno += f"Horas de Atividades Práticas: {self._horas_atividades_praticas}"
+        return retorno
+
+    @property
+    def tema(self) -> str:
+        return self._tema
+
+    @property
+    def nome_instrutor(self) -> str:
+        return self._nome_instrutor
+
+    @property
+    def horas_atividades_praticas(self) -> int:
+        return self._horas_atividades_praticas
+
+    def estimar_custo(self) -> float:
+        return self._horas_atividades_praticas * self._custo_hora_atividade_pratica
