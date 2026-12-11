@@ -17,9 +17,22 @@ class Oficina(Evento):
     ) -> None:
         
         super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
+
+        tema = tema.strip()
+        nome_instrutor = nome_instrutor.strip()
+
+        if not tema:
+            raise ValueError("O tema da oficina não pode ser vazio.")
+
+        if not nome_instrutor:
+            raise ValueError("O nome do instrutor não pode ser vazio.")
+
+        if horas_atividades_praticas < 0:
+            raise ValueError("As horas de atividades práticas não podem ser negativas.")
+        
         self._tema = tema
         self._nome_instrutor = nome_instrutor
-        self._horas_atividades_praticas = max(0, horas_atividades_praticas)
+        self._horas_atividades_praticas = horas_atividades_praticas
 
     def __repr__(self) -> str:
         retorno = super().__repr__()

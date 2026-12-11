@@ -17,9 +17,22 @@ class Musical(Evento):
     ) -> None:
         
         super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
-        self._estilo_musical = estilo_musical
-        self._quantidade_artistas = max(0, quantidade_artistas)
-        self._link_transmissao = link_transmissao.strip()
+
+        if not estilo_musical.strip():
+            raise ValueError("O estilo musical não pode ser vazio.")
+
+        if quantidade_artistas < 0:
+            raise ValueError("A quantidade de artistas não pode ser negativa.")
+
+        link = link_transmissao.strip()
+        formatado = link.startswith(("http://", "https://")) and " " not in link
+        
+        if link and not formatado:
+            raise ValueError("O link de transmissão deve ser uma URL válida.")
+
+        self._estilo_musical = estilo_musical.strip()
+        self._quantidade_artistas = quantidade_artistas
+        self._link_transmissao = link
 
     def __repr__(self) -> str:
         retorno = super().__repr__()
@@ -37,8 +50,11 @@ class Musical(Evento):
         return self._quantidade_artistas
 
     @property
-    def link_transmissao(self) -> str:
-        return self._link_transmissao
+    def tem_link(self):
+        return bool(self._link_transmissao)
+
+    def _formatar_detalhes(self) -> str:
+        return self.__repr__().replace("Transmissão ao Vivo: Sim", f"Transmissão ao Vivo: {self._link_transmissao}", 1)
 
     def _estimar_custo(self) -> float:
         return self._quantidade_artistas * self._custo_artista

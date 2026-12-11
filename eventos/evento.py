@@ -17,12 +17,24 @@ class Evento(ABC):
         duracao: int = 0,
         capacidade_maxima: int = 0,
     ) -> None:
+
+        if not titulo.strip():
+            raise ValueError("O título do evento não pode ser vazio.")
+
+        if not isinstance(data_realizacao, date):
+            raise ValueError("A data de realização deve ser uma data válida.")
+
+        if duracao < 0:
+            raise ValueError("A duração não pode ser negativa.")
+
+        if capacidade_maxima < 0:
+            raise ValueError("A capacidade máxima não pode ser negativa.")
         
         self._id: int = Evento._contador_id
-        self._titulo = titulo
+        self._titulo = titulo.strip()
         self._data_realizacao = data_realizacao
-        self._duracao = max(0, duracao)
-        self._capacidade_maxima = max(0, capacidade_maxima)
+        self._duracao = duracao
+        self._capacidade_maxima = capacidade_maxima
         self._inscricoes: dict[int, Inscricao] = {}
         self._numero_inscricoes: int = 0
         Evento._contador_id += 1

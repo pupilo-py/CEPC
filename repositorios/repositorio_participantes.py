@@ -9,8 +9,10 @@ class RepositorioParticipantes:
         return id in self._participantes
 
     def cadastrar_participante(self, participante: Participante) -> None:
-        if not self._id_existe(participante.id):
-            self._participantes[participante.id] = participante
+        if self._id_existe(participante.id):
+            raise ValueError(f"Já existe um participante cadastrado com o código {participante.id}.")
+        
+        self._participantes[participante.id] = participante
 
     def listar_participantes(self) -> str:
         retorno = ""

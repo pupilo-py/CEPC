@@ -17,6 +17,20 @@ class Inscricao:
         evento: Evento,
         data_inscricao: date,
     ) -> None:
+
+        from participante import Participante
+
+        if not isinstance(participante, Participante):
+            raise ValueError("Participante inválido para a inscrição.")
+
+        if not isinstance(evento, Evento):
+            raise ValueError("Evento inválido para a inscrição.")
+
+        if not isinstance(data_inscricao, date):
+            raise ValueError("A data de inscrição deve ser uma data válida.")
+
+        if data_inscricao > evento.data_realizacao:
+            raise ValueError("A data de inscrição não pode ser posterior à data de realização do evento.")
         
         self._id: int | None = None
         self._participante = participante

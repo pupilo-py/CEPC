@@ -9,18 +9,28 @@ class CatalogoEventos:
         return any(id in subdicionario for subdicionario in self._eventos.values())
 
     def cadastrar_evento(self, evento: Evento) -> None:
-        if not self._id_existe(evento.id):
-            categoria = evento.__class__.__name__
-            subdicionario = self._eventos.setdefault(categoria, {})
-            subdicionario[evento.id] = evento
+        if self._id_existe(evento.id):
+            raise ValueError(f"Já existe um evento cadastrado com o código {evento.id}.")
+        
+        categoria = evento.__class__.__name__
+        subdicionario = self._eventos.setdefault(categoria, {})
+        subdicionario[evento.id] = evento
 
     def listar_eventos(self) -> str:
-        retorno = "\n"
+        eventos_ordenados = [
+            evento
+            for subdicionario in self._eventos.values()
+            for evento in subdicionario.values()
+        ]
         
-        for categoria in self._eventos.keys():
-            retorno += f"{categoria}\n\n"
-            for valor in self._eventos[categoria].values():
-                retorno += f"{valor}\n\n"
+        eventos_ordenados.sort(key=lambda evento: (evento.data_realizacao, evento.id))
+
+        if not eventos_ordenados:
+            return "\nNenhum evento cadastrado."
+        
+        retorno = "\n"
+        for evento in eventos_ordenados:
+            retorno += f"[{evento.__class__.__name__}] {repr(evento)}\n"
 
         return retorno
 

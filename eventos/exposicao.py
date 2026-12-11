@@ -17,8 +17,15 @@ class Exposicao(Evento):
     ) -> None:
         
         super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
-        self._quantidade_salas = max(0, quantidade_salas)
-        self._quantidade_obras = max(0, quantidade_obras)
+        
+        if quantidade_salas < 0:
+            raise ValueError("A quantidade de salas não pode ser negativa.")
+
+        if quantidade_obras < 0:
+            raise ValueError("A quantidade de obras não pode ser negativa.")
+        
+        self._quantidade_salas = quantidade_salas
+        self._quantidade_obras = quantidade_obras
 
     def __repr__(self) -> str:
         retorno = super().__repr__()

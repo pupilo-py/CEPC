@@ -15,6 +15,27 @@ class Participante:
         telefone: str
     ) -> None:
 
+        if id < 0:
+            raise ValueError("O ID do participante deve ser um número positivo.")
+
+        nome = nome.strip()
+        email = email.strip()
+        telefone = telefone.strip()
+
+        if not nome:
+            raise ValueError("O nome do participante não pode ser vazio.")
+
+        if not email or "@" not in email:
+            raise ValueError("O e-mail do participante deve ser válido.")
+
+        usuario, _, dominio = email.partition("@")
+        if not usuario or not dominio or "." not in dominio:
+            raise ValueError("O e-mail do participante deve ser válido.")
+
+        digitos_telefone = "".join(ch for ch in telefone if ch.isdigit())
+        if not telefone or len(digitos_telefone) < 8:
+            raise ValueError("O telefone do participante deve ser válido.")
+
         self._id = id
         self._nome = nome
         self._email = email
@@ -56,11 +77,18 @@ class Participante:
         return retorno
 
     def realizar_inscricao(self, evento: Evento) -> None:
-        if evento.possui_vagas() and not self.esta_inscrito(evento):
-            inscricao = Inscricao(self, evento, date.today())        
+        if not evento.possui_vagas():
+            raise ValueError("O evento não possui vagas disponíveis.")
 
-            if inscricao.id is not None and inscricao.id in evento.inscricoes:
-                self._inscricoes[evento.id] = inscricao
+        if self.esta_inscrito(evento):
+            raise ValueError("O participante já possui inscrição ativa neste evento.")
+        
+        inscricao = Inscricao(self, evento, date.today())        
+
+        if inscricao.id is None or inscricao.id not in evento.inscricoes:
+            raise ValueError("Não foi possível concluir ou confirmar a inscrição no evento.")
+        
+        self._inscricoes[evento.id] = inscricao
     
     def cancelar_inscricao(self, evento: Evento) -> None:
         inscricao = self._inscricoes.get(evento.id)
