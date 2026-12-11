@@ -21,8 +21,8 @@ class Evento(ABC):
         self._id: int = Evento._contador_id
         self._titulo = titulo
         self._data_realizacao = data_realizacao
-        self._duracao = duracao
-        self._capacidade_maxima = capacidade_maxima
+        self._duracao = max(0, duracao)
+        self._capacidade_maxima = max(0, capacidade_maxima)
         self._inscricoes: dict[int, Inscricao] = {}
         self._numero_inscricoes: int = 0
         Evento._contador_id += 1
@@ -57,12 +57,16 @@ class Evento(ABC):
         return self._capacidade_maxima
 
     @property
-    def inscricoes(self) -> dict:
+    def inscricoes(self) -> dict[int, Inscricao]:
         return self._inscricoes
 
     @property
     def numero_inscricoes(self) -> int:
         return self._numero_inscricoes
+
+    @property
+    def custo_estimado(self) -> float:
+        return self._estimar_custo()
 
     def vagas_disponiveis(self) -> int:
         return self._capacidade_maxima - self._numero_inscricoes
@@ -71,12 +75,16 @@ class Evento(ABC):
         return self.vagas_disponiveis() > 0
 
     def cadastrar_inscricao(self, inscricao: Inscricao) -> None:
-        if self._numero_inscricoes < self._capacidade_maxima:
-            self._inscricoes[inscricao.id] = inscricao
-            self._incrementar_inscricoes()
+        if inscricao.ativa and self.possui_vagas():
+            if (inscricao_id := inscricao.definir_id()) not in self._inscricoes:
+                self._inscricoes[inscricao_id] = inscricao
+                self._incrementar_inscricoes()
 
     def cancelar_inscricao(self, inscricao_id: int) -> None:
-        self._inscricoes[inscricao_id].cancelar()
+        inscricao = self._inscricoes.get(inscricao_id) 
+        
+        if inscricao is not None and inscricao.ativa:
+            inscricao.cancelar()
 
     def listar_inscricoes(self) -> str:
         retorno = ""
@@ -94,5 +102,5 @@ class Evento(ABC):
             self._numero_inscricoes -= 1
     
     @abstractmethod
-    def estimar_custo(self) -> float:
+    def _estimar_custo(self) -> float:
         pass

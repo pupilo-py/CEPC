@@ -18,9 +18,8 @@ class Musical(Evento):
         
         super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
         self._estilo_musical = estilo_musical
-        self._quantidade_artistas = quantidade_artistas
-        self._link_transmissao = link_transmissao
-        self._custo_estimado: float = self.estimar_custo()
+        self._quantidade_artistas = max(0, quantidade_artistas)
+        self._link_transmissao = link_transmissao.strip()
 
     def __repr__(self) -> str:
         retorno = super().__repr__()
@@ -41,9 +40,5 @@ class Musical(Evento):
     def link_transmissao(self) -> str:
         return self._link_transmissao
 
-    @property
-    def custo_estimado(self) -> float:
-        return self._custo_estimado
-
-    def estimar_custo(self) -> float:
+    def _estimar_custo(self) -> float:
         return self._quantidade_artistas * self._custo_artista

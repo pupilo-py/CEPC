@@ -4,7 +4,6 @@ from eventos.exposicao import Exposicao
 from eventos.musical import Musical
 from eventos.oficina import Oficina
 from repositorios.catalogo_eventos import CatalogoEventos
-from inscricao import Inscricao
 from participante import Participante
 from repositorios.repositorio_participantes import RepositorioParticipantes
 
@@ -83,18 +82,18 @@ class Interface:
         self._senha = senha
 
     def iniciar_sessao(self) -> None:
-        while (opcao := int(input(self._menu["sessao"]))) != 0:
+        while (opcao := self._ler_inteiro(self._menu["sessao"])) != 0:
 
             if opcao == 1:
                 if self._autorizar_administrador():
                     self._menu_administrador()
 
             elif opcao == 2:
-                codigo = int(input("Código do participante: "))
+                codigo = self._ler_inteiro("Código do participante: ")
                 participante = self._participantes.buscar_participante(codigo)
                 
                 if participante is None:
-                    if int(input(self._menu["cadastro"])) != 1:
+                    if self._ler_inteiro(self._menu["cadastro"]) != 1:
                         continue
 
                     if not self._autorizar_administrador():
@@ -110,11 +109,13 @@ class Interface:
                 self._menu_visitante()
 
     def _menu_administrador(self) -> None:
-        while (opcao := int(input(self._menu["adm"]))) != 0:
+        while (opcao := self._ler_inteiro(self._menu["adm"])) != 0:
 
             if opcao == 1:
-                if (tipo_evento :=  int(input(self._menu["eventos"]))) == 1:
-
+                novo_evento: Evento | None = None
+                tipo_evento = self._ler_inteiro(self._menu["eventos"])
+                
+                if tipo_evento == 1:
                     novo_evento = Exposicao("HSM", date.today(), 6, 12, 4, 40)
                 
                 elif tipo_evento == 2:
@@ -122,20 +123,20 @@ class Interface:
 
                 elif tipo_evento == 3:
                     novo_evento = Oficina("HSM", date.today(), "Cinema", "João Victor", 3, 4, 40)
-                
-                self._catalogo.cadastrar_evento(novo_evento)
+
+                if novo_evento is not None:
+                    self._catalogo.cadastrar_evento(novo_evento)
             
             elif opcao == 2:
                 print("\n--------Eventos--------")
                 print(self._catalogo.listar_eventos())
             
             elif opcao == 3:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                categoria = evento.__class__.__name__
-                representacao = evento.__repr__()
-                detalhes = representacao.replace(f"[{evento.id}]", categoria)
-
-                print(f"\n{detalhes}")
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    categoria = evento.__class__.__name__
+                    representacao = evento.__repr__()
+                    detalhes = representacao.replace(f"[{evento.id}]", categoria)
+                    print(f"\n{detalhes}")
 
             elif opcao == 4:
                 self._cadastrar_participante()
@@ -145,37 +146,36 @@ class Interface:
                 print(self._participantes.listar_participantes())
 
             elif opcao == 6:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                print("\n--------Inscrições--------")
-                print(evento.listar_inscricoes())
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    print("\n--------Inscrições--------")
+                    print(evento.listar_inscricoes())
 
             elif opcao == 7:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                inscricao = int(input("\nID da Inscrição: "))
-                evento.cancelar_inscricao(inscricao)
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    inscricao_id = self._ler_inteiro("\nID da Inscrição: ")
+                    evento.cancelar_inscricao(inscricao_id)
 
             elif opcao == 8:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                print(f"\nCusto Estimado de {evento.titulo}: R${evento.custo_estimado:.2f}")
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    print(f"\nCusto Estimado de {evento.titulo}: R${evento.custo_estimado:.2f}")
 
     def _menu_participante(self, participante: Participante) -> None:
-        while (opcao := int(input(self._menu["participante"]))) != 0:
+        while (opcao := self._ler_inteiro(self._menu["participante"])) != 0:
 
             if opcao == 1:
                 print("\n--------Eventos--------")
                 print(self._catalogo.listar_eventos())
             
             elif opcao == 2:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                categoria = evento.__class__.__name__
-                representacao = evento.__repr__()
-                detalhes = representacao.replace(f"[{evento.id}]", categoria)
-                print(f"\n--------{categoria}--------")
-                print(f"\n{detalhes}")
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    categoria = evento.__class__.__name__
+                    representacao = evento.__repr__()
+                    detalhes = representacao.replace(f"[{evento.id}]", categoria)
+                    print(f"\n--------{categoria}--------")
+                    print(f"\n{detalhes}")
 
             elif opcao == 3:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                if not participante.esta_inscrito(evento) and evento.possui_vagas():
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
                     participante.realizar_inscricao(evento)
 
             elif opcao == 4:
@@ -183,29 +183,28 @@ class Interface:
                 print(participante.listar_inscricoes())
 
             elif opcao == 5:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                if participante.esta_inscrito(evento):
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
                     participante.cancelar_inscricao(evento)
 
             elif opcao == 6:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                if isinstance(evento, Musical) and participante.esta_inscrito(evento):
-                    if evento.link_transmissao:
-                        print(f"\nAcesse: {evento.link_transmissao}")
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    if isinstance(evento, Musical) and participante.esta_inscrito(evento):
+                        if evento.link_transmissao:
+                            print(f"\nAcesse: {evento.link_transmissao}")
 
     def _menu_visitante(self) -> None:
-        while (opcao := int(input(self._menu["visitante"]))) != 0:
+        while (opcao := self._ler_inteiro(self._menu["visitante"])) != 0:
             if opcao == 1:
                 print("\n--------Eventos--------")
                 print(self._catalogo.listar_eventos())
             
             elif opcao == 2:
-                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
-                categoria = evento.__class__.__name__
-                representacao = evento.__repr__()
-                detalhes = representacao.replace(f"[{evento.id}]", categoria)
-                print(f"\n--------{categoria}--------")
-                print(f"\n{detalhes}")
+                if (evento := self._catalogo.buscar_evento(self._ler_inteiro("\nID do Evento: "))) is not None:
+                    categoria = evento.__class__.__name__
+                    representacao = evento.__repr__()
+                    detalhes = representacao.replace(f"[{evento.id}]", categoria)
+                    print(f"\n--------{categoria}--------")
+                    print(f"\n{detalhes}")
 
     def _autorizar_administrador(self) -> bool:
         while (senha := input("Senha do administrador (ou Enter para cancelar): ")) != "":
@@ -216,7 +215,7 @@ class Interface:
         return False
     
     def _cadastrar_participante(self, codigo: int | None = None) -> None:
-        id_participante = codigo if codigo is not None else int(input("ID: "))
+        id_participante = codigo if codigo is not None else self._ler_inteiro("ID: ")
         novo_participante = Participante(
             id_participante,
             input("Nome: "),
@@ -225,3 +224,10 @@ class Interface:
         )
 
         self._participantes.cadastrar_participante(novo_participante)
+
+    def _ler_inteiro(self, mensagem: str) -> int:
+        while True:
+            try:
+                return int(input(mensagem))
+            except ValueError:
+                print("Digite um número inteiro válido.")

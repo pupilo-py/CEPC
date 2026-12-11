@@ -17,9 +17,8 @@ class Exposicao(Evento):
     ) -> None:
         
         super().__init__(titulo, data_realizacao, duracao, capacidade_maxima)
-        self._quantidade_salas = quantidade_salas
-        self._quantidade_obras = quantidade_obras
-        self._custo_estimado: float = self.estimar_custo()
+        self._quantidade_salas = max(0, quantidade_salas)
+        self._quantidade_obras = max(0, quantidade_obras)
 
     def __repr__(self) -> str:
         retorno = super().__repr__()
@@ -35,9 +34,5 @@ class Exposicao(Evento):
     def quantidade_obras(self) -> int:
         return self._quantidade_obras
 
-    @property
-    def custo_estimado(self) -> float:
-        return self._custo_estimado
-
-    def estimar_custo(self) -> float:
+    def _estimar_custo(self) -> float:
         return self._quantidade_salas * self._custo_sala + self._quantidade_obras * self._custo_obra

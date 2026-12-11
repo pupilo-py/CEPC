@@ -2,7 +2,6 @@ from __future__ import annotations
 from datetime import date
 
 from eventos.evento import Evento
-from eventos.musical import Musical
 from inscricao import Inscricao
 
 
@@ -21,7 +20,6 @@ class Participante:
         self._email = email
         self._telefone = telefone
         self._inscricoes: dict[int, Inscricao] = {}
-        self._links_transmissoes: dict[str, str] = {}
 
     def __repr__(self) -> str:
         retorno  = f"\n[{self._id}]: {self._nome}\n\n"
@@ -50,10 +48,6 @@ class Participante:
     def inscricoes(self) -> dict[int, Inscricao]:
         return self._inscricoes
 
-    @property
-    def links_transmissoes(self) -> dict[str, str]:
-        return self._links_transmissoes
-
     def listar_inscricoes(self) -> str:
         retorno = ""
         for inscricao in self._inscricoes.values():
@@ -62,10 +56,16 @@ class Participante:
         return retorno
 
     def realizar_inscricao(self, evento: Evento) -> None:
-        self._inscricoes[evento.id] = Inscricao(self, evento, date.today())
+        if evento.possui_vagas() and not self.esta_inscrito(evento):
+            inscricao = Inscricao(self, evento, date.today())        
 
+            if inscricao.id is not None and inscricao.id in evento.inscricoes:
+                self._inscricoes[evento.id] = inscricao
+    
     def cancelar_inscricao(self, evento: Evento) -> None:
-        self._inscricoes[evento.id].cancelar()
+        inscricao = self._inscricoes.get(evento.id)
+        if inscricao is not None and inscricao.ativa:
+            inscricao.cancelar()
 
     def esta_inscrito(self, evento: Evento) -> bool:
         inscricao = self._inscricoes.get(evento.id)

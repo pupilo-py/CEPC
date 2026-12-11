@@ -16,15 +16,13 @@ class Inscricao:
         participante: Participante,
         evento: Evento,
         data_inscricao: date,
-        ativa: bool = True,
     ) -> None:
         
-        self._id: int = Inscricao._contador_id
+        self._id: int | None = None
         self._participante = participante
         self._evento = evento
         self._data_inscricao = data_inscricao
-        self._ativa = ativa
-        Inscricao._contador_id += 1
+        self._ativa: bool = True
         self._evento.cadastrar_inscricao(self)
 
     def __repr__(self) -> str:
@@ -36,7 +34,7 @@ class Inscricao:
         return retorno
 
     @property
-    def id(self) -> int:
+    def id(self) -> int | None:
         return self._id
 
     @property
@@ -55,6 +53,13 @@ class Inscricao:
     def ativa(self) -> bool:
         return self._ativa
 
+    def definir_id(self) -> int:
+        if self._id is None:
+            self._id = Inscricao._contador_id
+            Inscricao._contador_id += 1
+        return self._id
+
     def cancelar(self) -> None:
-        self._ativa = False
-        self._evento.decrementar_inscricoes()
+        if self._ativa:
+            self._ativa = False
+            self._evento.decrementar_inscricoes()

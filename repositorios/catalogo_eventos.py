@@ -1,7 +1,4 @@
 from eventos.evento import Evento
-from eventos.exposicao import Exposicao
-from eventos.musical import Musical
-from eventos.oficina import Oficina
 
 
 class CatalogoEventos:
