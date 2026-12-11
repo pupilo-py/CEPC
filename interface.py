@@ -16,6 +16,7 @@ class Interface:
             "0 - Sair\n"
             "1 - Administrador\n"
             "2 - Participante\n"
+            "3 - Visitante\n"
             "--------------------\n"
             "Escolha o perfil: "
         ),
@@ -64,6 +65,15 @@ class Interface:
             "1 - Sim\n"
             "------------------------\n"
             "Opção: "
+        ),
+
+        "visitante": (
+            "\n----- VISITANTE -----\n"
+            "0 - Sair\n"
+            "1 - Listar Eventos\n"
+            "2 - Detalhar Evento\n"
+            "------------------------\n"
+            "Opção: "
         )
     }
 
@@ -95,6 +105,9 @@ class Interface:
 
                 if participante is not None:
                     self._menu_participante(participante)
+
+            elif opcao == 3:
+                self._menu_visitante()
 
     def _menu_administrador(self) -> None:
         while (opcao := int(input(self._menu["adm"]))) != 0:
@@ -179,6 +192,20 @@ class Interface:
                 if isinstance(evento, Musical) and participante.esta_inscrito(evento):
                     if evento.link_transmissao:
                         print(f"\nAcesse: {evento.link_transmissao}")
+
+    def _menu_visitante(self) -> None:
+        while (opcao := int(input(self._menu["visitante"]))) != 0:
+            if opcao == 1:
+                print("\n--------Eventos--------")
+                print(self._catalogo.listar_eventos())
+            
+            elif opcao == 2:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                categoria = evento.__class__.__name__
+                representacao = evento.__repr__()
+                detalhes = representacao.replace(f"[{evento.id}]", categoria)
+                print(f"\n--------{categoria}--------")
+                print(f"\n{detalhes}")
 
     def _autorizar_administrador(self) -> bool:
         while (senha := input("Senha do administrador (ou Enter para cancelar): ")) != "":

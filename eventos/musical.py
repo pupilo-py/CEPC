@@ -24,7 +24,7 @@ class Musical(Evento):
 
     def __repr__(self) -> str:
         retorno = super().__repr__()
-        retorno += f"Link: {self._link_transmissao}\n" if self._link_transmissao else ""
+        retorno += f"Transmissão ao Vivo: Sim\n" if self._link_transmissao else ""
         retorno += f"Gênero Musical: {self._estilo_musical}\n"
         retorno += f"Artistas: {self._quantidade_artistas}"
         return retorno
