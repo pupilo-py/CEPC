@@ -20,7 +20,7 @@ class Participante:
         self._nome = nome
         self._email = email
         self._telefone = telefone
-        self._inscricoes: list[Inscricao] = []
+        self._inscricoes: dict[int, Inscricao] = {}
         self._links_transmissoes: dict[str, str] = {}
 
     def __repr__(self) -> str:
@@ -47,7 +47,7 @@ class Participante:
         return self._telefone
 
     @property
-    def inscricoes(self) -> list[Inscricao]:
+    def inscricoes(self) -> dict[int, Inscricao]:
         return self._inscricoes
 
     @property
@@ -56,18 +56,17 @@ class Participante:
 
     def listar_inscricoes(self) -> str:
         retorno = ""
-        for inscricao in self._inscricoes:
-            retorno += repr(inscricao)
+        for inscricao in self._inscricoes.values():
+            if inscricao.ativa:
+                retorno += repr(inscricao)
         return retorno
 
     def realizar_inscricao(self, evento: Evento) -> None:
-        self._inscricoes.append(Inscricao(self, evento, date.today()))
+        self._inscricoes[evento.id] = Inscricao(self, evento, date.today())
 
     def cancelar_inscricao(self, evento: Evento) -> None:
-        pass
+        self._inscricoes[evento.id].cancelar()
 
     def esta_inscrito(self, evento: Evento) -> bool:
-        for inscricao in self._inscricoes:
-            if inscricao.evento.id == evento.id and inscricao.ativa:
-                return True
-        return False
+        inscricao = self._inscricoes.get(evento.id)
+        return inscricao is not None and inscricao.ativa

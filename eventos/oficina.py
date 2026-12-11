@@ -3,7 +3,7 @@ from eventos.evento import Evento
 
 
 class Oficina(Evento):
-    _custo_hora_atividade_pratica = 120.0
+    _custo_hora_atividade_pratica: float = 120.0
 
     def __init__(
         self,

@@ -28,6 +28,8 @@ class Interface:
             "3 - Detalhar Evento\n"
             "4 - Cadastrar Usuário\n"
             "5 - Listar Usuários Cadastrados\n"
+            "6 - Listar Inscrições em Evento\n"
+            "7 - Cancelar Inscrição em Evento\n"
             "-----------------------\n"
             "Opção: "
         ),
@@ -49,6 +51,8 @@ class Interface:
             "2 - Detalhar Evento\n"
             "3 - Inscrever-se em Evento\n"
             "4 - Listar Incrições\n"
+            "5 - Cancelar Inscrição\n"
+            "6 - Acessar Transmissão de Evento\n"
             "------------------------\n"
             "Opção: "
         ),
@@ -126,6 +130,16 @@ class Interface:
                 print("\n-----Participantes-----")
                 print(self._participantes.listar_participantes())
 
+            elif opcao == 6:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                print("\n--------Inscrições--------")
+                print(evento.listar_inscricoes())
+
+            elif opcao == 7:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                inscricao = int(input("\nID da Inscrição: "))
+                evento.cancelar_inscricao(inscricao)
+
     def _menu_participante(self, participante: Participante) -> None:
         while (opcao := int(input(self._menu["participante"]))) != 0:
 
@@ -149,6 +163,17 @@ class Interface:
             elif opcao == 4:
                 print("\n--------Inscrições--------")
                 print(participante.listar_inscricoes())
+
+            elif opcao == 5:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                if participante.esta_inscrito(evento):
+                    participante.cancelar_inscricao(evento)
+
+            elif opcao == 6:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                if isinstance(evento, Musical) and participante.esta_inscrito(evento):
+                    if evento.link_transmissao:
+                        print(f"\nAcesse: {evento.link_transmissao}")
 
     def _autorizar_administrador(self) -> bool:
         while (senha := input("Senha do administrador (ou Enter para cancelar): ")) != "":

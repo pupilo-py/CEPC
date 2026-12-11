@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class Inscricao:
-    _contador_id = 0
+    _contador_id: int = 0
 
     def __init__(
         self,
@@ -19,13 +19,13 @@ class Inscricao:
         ativa: bool = True,
     ) -> None:
         
-        self._id = Inscricao._contador_id
+        self._id: int = Inscricao._contador_id
         self._participante = participante
         self._evento = evento
         self._data_inscricao = data_inscricao
         self._ativa = ativa
         Inscricao._contador_id += 1
-        self._evento.incrementar_inscricoes()
+        self._evento.cadastrar_inscricao(self)
 
     def __repr__(self) -> str:
         status = "Ativa" if self._ativa else "Cancelada"

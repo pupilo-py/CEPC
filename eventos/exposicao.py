@@ -3,8 +3,8 @@ from eventos.evento import Evento
 
 
 class Exposicao(Evento):
-    _custo_sala = 500.0
-    _custo_obra = 100.0
+    _custo_sala: float = 500.0
+    _custo_obra: float = 100.0
 
     def __init__(
         self,
@@ -25,7 +25,6 @@ class Exposicao(Evento):
         retorno += f"Salas para Exposição: {self._quantidade_salas}\n"
         retorno += f"Obras em Exposição: {self._quantidade_obras}"
         return retorno
-
 
     @property
     def quantidade_salas(self) -> int:

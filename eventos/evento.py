@@ -1,9 +1,14 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from abc import ABC, abstractmethod
 from datetime import date
 
+if TYPE_CHECKING:
+    from inscricao import Inscricao
+
 
 class Evento(ABC):
-    _contador_id = 0
+    _contador_id: int = 0
 
     def __init__(
         self,
@@ -13,12 +18,13 @@ class Evento(ABC):
         capacidade_maxima: int = 0,
     ) -> None:
         
-        self._id = Evento._contador_id
+        self._id: int = Evento._contador_id
         self._titulo = titulo
         self._data_realizacao = data_realizacao
         self._duracao = duracao
         self._capacidade_maxima = capacidade_maxima
-        self._numero_inscricoes = 0
+        self._inscricoes: dict[int, Inscricao] = {}
+        self._numero_inscricoes: int = 0
         Evento._contador_id += 1
 
     def __repr__(self) -> str:
@@ -51,6 +57,10 @@ class Evento(ABC):
         return self._capacidade_maxima
 
     @property
+    def inscricoes(self) -> dict:
+        return self._inscricoes
+
+    @property
     def numero_inscricoes(self) -> int:
         return self._numero_inscricoes
 
@@ -60,7 +70,22 @@ class Evento(ABC):
     def possui_vagas(self) -> bool:
         return self.vagas_disponiveis() > 0
 
-    def incrementar_inscricoes(self) -> None:
+    def cadastrar_inscricao(self, inscricao: Inscricao) -> None:
+        if self._numero_inscricoes < self._capacidade_maxima:
+            self._inscricoes[inscricao.id] = inscricao
+            self._incrementar_inscricoes()
+
+    def cancelar_inscricao(self, inscricao_id: int) -> None:
+        self._inscricoes[inscricao_id].cancelar()
+
+    def listar_inscricoes(self) -> str:
+        retorno = ""
+        for inscricao in self._inscricoes.values():
+            if inscricao.ativa:
+                retorno += repr(inscricao)
+        return retorno
+
+    def _incrementar_inscricoes(self) -> None:
         if self._numero_inscricoes < self._capacidade_maxima:
             self._numero_inscricoes += 1
 

@@ -3,7 +3,7 @@ from eventos.evento import Evento
 
 
 class Musical(Evento):
-    _custo_artista = 800.0
+    _custo_artista: float = 800.0
 
     def __init__(
         self,
@@ -27,7 +27,6 @@ class Musical(Evento):
         retorno += f"Gênero Musical: {self._estilo_musical}\n"
         retorno += f"Artistas: {self._quantidade_artistas}"
         return retorno
-    
 
     @property
     def estilo_musical(self) -> str:
