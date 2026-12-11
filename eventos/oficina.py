@@ -20,6 +20,7 @@ class Oficina(Evento):
         self._tema = tema
         self._nome_instrutor = nome_instrutor
         self._horas_atividades_praticas = horas_atividades_praticas
+        self._custo_estimado: float = self.estimar_custo()
 
     def __repr__(self) -> str:
         retorno = super().__repr__()
@@ -39,6 +40,10 @@ class Oficina(Evento):
     @property
     def horas_atividades_praticas(self) -> int:
         return self._horas_atividades_praticas
+
+    @property
+    def custo_estimado(self) -> float:
+        return self._custo_estimado
 
     def estimar_custo(self) -> float:
         return self._horas_atividades_praticas * self._custo_hora_atividade_pratica

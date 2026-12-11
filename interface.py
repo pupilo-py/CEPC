@@ -30,6 +30,7 @@ class Interface:
             "5 - Listar Usuários Cadastrados\n"
             "6 - Listar Inscrições em Evento\n"
             "7 - Cancelar Inscrição em Evento\n"
+            "8 - Verificar Custo Estimado de Evento\n"
             "-----------------------\n"
             "Opção: "
         ),
@@ -139,6 +140,10 @@ class Interface:
                 evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
                 inscricao = int(input("\nID da Inscrição: "))
                 evento.cancelar_inscricao(inscricao)
+
+            elif opcao == 8:
+                evento = self._catalogo.buscar_evento(int(input("\nID do Evento: ")))
+                print(f"\nCusto Estimado de {evento.titulo}: R${evento.custo_estimado:.2f}")
 
     def _menu_participante(self, participante: Participante) -> None:
         while (opcao := int(input(self._menu["participante"]))) != 0:
