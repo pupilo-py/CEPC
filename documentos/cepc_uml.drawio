@@ -1,0 +1,222 @@
+<mxfile host="Electron" agent="Mozilla/5.0">
+  <diagram id="cepc-uml-diagram-bw" name="CEPC - Diagrama de Classes">
+    <mxGraphModel dx="982" dy="608" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1350" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_box" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#000000;" value="CEPC — Diagrama de Classes" vertex="1">
+          <mxGeometry height="36" width="420" x="850" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_repos" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=130;tabHeight=26;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;fontSize=13;strokeWidth=1.2;" value="repositórios" vertex="1">
+          <mxGeometry height="430" width="290" x="620" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_dominio" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=130;tabHeight=26;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;fontSize=13;strokeWidth=1.2;" value="domínio" vertex="1">
+          <mxGeometry height="385" width="900" x="1250" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_eventos" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=130;tabHeight=26;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;rounded=0;fontSize=13;strokeWidth=1.2;" value="eventos" vertex="1">
+          <mxGeometry height="630" width="1130" x="620" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_interface" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Interface" vertex="1">
+          <mxGeometry height="245" width="250" x="290" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_interface_attrs" parent="cls_interface" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _menu: dict[str, str] {static}&#xa;- _catalogo: CatalogoEventos&#xa;- _participantes: RepositorioParticipantes&#xa;- _senha: str" vertex="1">
+          <mxGeometry height="75" width="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_interface_meths" parent="cls_interface" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ iniciar_sessao(): None&#xa;- _menu_administrador(): None&#xa;- _menu_participante(participante): None&#xa;- _menu_visitante(): None&#xa;- _autorizar_administrador(): bool&#xa;- _cadastrar_evento(tipo_evento): None&#xa;- _detalhar_evento(evento, autorizado): None&#xa;- _cadastrar_participante(codigo): None&#xa;- _ler_inteiro(mensagem): int" vertex="1">
+          <mxGeometry height="140" width="250" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="note_perfis" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=11;align=left;spacingLeft=8;strokeWidth=1.2;" value="Administrador, Participante e Visitante são perfis/modos de acesso, não classes." vertex="1">
+          <mxGeometry height="54" width="220" x="20" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_note_perfis" edge="1" parent="1" source="note_perfis" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;entryX=-0.011;entryY=0.022;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=-15;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="cls_interface_meths" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="263.1" />
+            </Array>
+            <mxPoint x="120" y="263.08" as="sourcePoint" />
+            <mxPoint x="280" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cls_repo_part" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="RepositorioParticipantes" vertex="1">
+          <mxGeometry height="133" width="230" x="650" y="135.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_repo_part_attrs" parent="cls_repo_part" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _participantes: dict[int, Participante]" vertex="1">
+          <mxGeometry height="36" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_repo_part_meths" parent="cls_repo_part" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#000000;whiteSpace=wrap;" value="- _id_existe(id): bool&#xa;+ cadastrar_participante(participante): None&#xa;+ listar_participantes(): str&#xa;+ buscar_participante(id): Participante | None" vertex="1">
+          <mxGeometry height="67" width="230" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_catalogo" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="CatalogoEventos" vertex="1">
+          <mxGeometry height="140" width="220" x="665" y="329" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_catalogo_attrs" parent="cls_catalogo" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _eventos: dict[str, dict[int, Evento]]" vertex="1">
+          <mxGeometry height="35" width="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_catalogo_meths" parent="cls_catalogo" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _id_existe(id): bool&#xa;+ cadastrar_evento(evento): None&#xa;+ listar_eventos(): str&#xa;+ buscar_evento(id): Evento | None" vertex="1">
+          <mxGeometry height="75" width="220" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_participante" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Participante" vertex="1">
+          <mxGeometry height="250" width="290" x="1285" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_participante_attrs" parent="cls_participante" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _id: int&#xa;- _nome: str&#xa;- _email: str&#xa;- _telefone: str&#xa;- _inscricoes: dict[int, Inscricao]" vertex="1">
+          <mxGeometry height="105" width="290" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_participante_meths" parent="cls_participante" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: id, nome, email, telefone, inscricoes&#xa;+ listar_inscricoes(): str&#xa;+ realizar_inscricao(evento): None&#xa;+ cancelar_inscricao(evento): None&#xa;+ esta_inscrito(evento): bool" vertex="1">
+          <mxGeometry height="115" width="290" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_inscricao" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Inscricao" vertex="1">
+          <mxGeometry height="235" width="280" x="1850" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_inscricao_attrs" parent="cls_inscricao" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _contador_id: int {static} - _id: int | None - _participante: Participante - _evento: Evento - _data_inscricao: date - _ativa: bool" vertex="1">
+          <mxGeometry height="120" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_inscricao_meths" parent="cls_inscricao" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: id, participante, evento, data_inscricao, ativa + definir_id(): int + cancelar(): None" vertex="1">
+          <mxGeometry height="85" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_evento" parent="1" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Evento" vertex="1">
+          <mxGeometry height="325" width="350" x="1130" y="753" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_evento_attrs" parent="cls_evento" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _contador_id: int {static}&#xa;- _id: int&#xa;- _titulo: str&#xa;- _data_realizacao: date&#xa;- _duracao: int&#xa;- _capacidade_maxima: int&#xa;- _inscricoes: dict[int, Inscricao]&#xa;- _numero_inscricoes: int" vertex="1">
+          <mxGeometry height="125" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_evento_meths" parent="cls_evento" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: id, titulo, data_realizacao, duracao, capacidade_maxima,&#xa;                          inscricoes, numero_inscricoes, custo_estimado&#xa;&#xa;&#xa;+ vagas_disponiveis(): int&#xa;+ possui_vagas(): bool&#xa;+ cadastrar_inscricao(inscricao): None&#xa;+ cancelar_inscricao(inscricao_id): None&#xa;+ listar_inscricoes(): str&#xa;# _incrementar_inscricoes(): None&#xa;+ decrementar_inscricoes(): None&#xa;# _estimar_custo(): float {abstract}" vertex="1">
+          <mxGeometry height="170" width="350" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_musical" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Musical" vertex="1">
+          <mxGeometry height="167.5" width="320" x="645" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_musical_attrs" parent="cls_musical" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _custo_artista: float {static}&#xa;- _estilo_musical: str &#xa;- _quantidade_artistas: int&#xa;- _link_transmissao: str" vertex="1">
+          <mxGeometry height="75" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_musical_meths" parent="cls_musical" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: estilo_musical, quantidade_artistas, tem_link - _formatar_detalhes(): str&#xa;# _estimar_custo(): float" vertex="1">
+          <mxGeometry height="62.5" width="320" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_oficina" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Oficina" vertex="1">
+          <mxGeometry height="180" width="320" x="645" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_oficina_attrs" parent="cls_oficina" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _custo_hora_atividade_pratica: float {static}&#xa;- _tema: str&#xa;- _nome_instrutor: str&#xa;- _horas_atividades_praticas: int" vertex="1">
+          <mxGeometry height="75" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_oficina_meths" parent="cls_oficina" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: tema, nome_instrutor,&#xa;                          horas_atividades_praticas&#xa;&#xa;# _estimar_custo(): float" vertex="1">
+          <mxGeometry height="75" width="320" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exposicao" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=1.5;" value="Exposicao" vertex="1">
+          <mxGeometry height="160" width="320" x="645" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exposicao_attrs" parent="cls_exposicao" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="- _custo_sala: float {static}&#xa;- _custo_obra: float {static}&#xa;- _quantidade_salas: int&#xa;- _quantidade_obras: int" vertex="1">
+          <mxGeometry height="85" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exposicao_meths" parent="cls_exposicao" style="text;strokeColor=#000000;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#000000;whiteSpace=wrap;" value="+ propriedades: quantidade_salas, quantidade_obras&#xa;# _estimar_custo(): float" vertex="1">
+          <mxGeometry height="45" width="320" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="note_inscricao" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=11;align=left;spacingLeft=8;strokeWidth=1.2;" value="Inscrição cancelada: ativa = false; registro preservado; não ocupa vaga." vertex="1">
+          <mxGeometry height="54" width="230" x="1315" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_note_inscricao" edge="1" parent="1" source="note_inscricao" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;" target="cls_inscricao" value="">
+          <mxGeometry relative="1" x="-0.0672" as="geometry">
+            <Array as="points">
+              <mxPoint x="1990" y="1250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ui_repopart" edge="1" parent="1" source="cls_interface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_repo_part" value="utiliza">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="225" />
+              <mxPoint x="595" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ui_catalogo" edge="1" parent="1" source="cls_interface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_catalogo" value="utiliza">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="365" />
+              <mxPoint x="595" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_repopart_part" edge="1" parent="1" source="cls_repo_part" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_participante" value="participantes cadastrados">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="215" />
+              <mxPoint x="1080" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_repo_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="1" vertex="1">
+          <mxGeometry height="20" width="24" x="892" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_part_0n" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="0..*" vertex="1">
+          <mxGeometry height="20" width="30" x="1250" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_cat_evento" edge="1" parent="1" source="cls_catalogo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_evento" value="eventos cadastrados">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_cat_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="1" vertex="1">
+          <mxGeometry height="20" width="24" x="892" y="388" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_ev_0n" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="0..*" vertex="1">
+          <mxGeometry height="20" width="30" x="1208" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_part_insc" edge="1" parent="1" source="cls_participante" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_inscricao" value="mantém inscrições">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1710" y="285" />
+              <mxPoint x="1710" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_part_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="1" vertex="1">
+          <mxGeometry height="20" width="24" x="1580" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_insc_0n_a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="0..*" vertex="1">
+          <mxGeometry height="20" width="30" x="1815" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ev_insc" edge="1" parent="1" source="cls_evento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_inscricao" value="mantém inscrições">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_ev_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="1" vertex="1">
+          <mxGeometry height="20" width="24" x="1490" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_insc_0n_b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" value="0..*" vertex="1">
+          <mxGeometry height="20" width="30" x="1815" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_musical" edge="1" parent="1" source="cls_musical_attrs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;exitX=1.004;exitY=0.994;exitDx=0;exitDy=0;entryX=0.001;entryY=0.275;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" target="cls_evento_attrs" value="">
+          <mxGeometry relative="1" x="-0.2286" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="719.6" />
+              <mxPoint x="1050" y="817.4" />
+            </Array>
+            <mxPoint x="965" y="650" as="sourcePoint" />
+            <mxPoint x="1140" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inh_oficina" edge="1" parent="1" source="cls_oficina" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="-0.6121" as="geometry">
+            <Array as="points" />
+            <mxPoint x="950.0000000000002" y="853.0000000000002" as="sourcePoint" />
+            <mxPoint x="1130" y="853" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inh_exposicao" edge="1" parent="1" source="cls_exposicao_attrs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.82;entryDx=0;entryDy=0;entryPerimeter=0;" target="cls_evento_attrs" value="">
+          <mxGeometry relative="1" x="-0.5795" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="1072.5" />
+              <mxPoint x="1050" y="885.5" />
+            </Array>
+            <mxPoint x="965" y="1158" as="sourcePoint" />
+            <mxPoint x="1140" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
