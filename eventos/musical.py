@@ -34,8 +34,8 @@ class Musical(Evento):
         self._quantidade_artistas = quantidade_artistas
         self._link_transmissao = link
 
-    def __repr__(self) -> str:
-        retorno = super().__repr__()
+    def __str__(self) -> str:
+        retorno = super().__str__()
         retorno += f"Transmissão ao Vivo: Sim\n" if self._link_transmissao else ""
         retorno += f"Gênero Musical: {self._estilo_musical}\n"
         retorno += f"Artistas: {self._quantidade_artistas}"
@@ -50,11 +50,11 @@ class Musical(Evento):
         return self._quantidade_artistas
 
     @property
-    def tem_link(self):
+    def tem_link(self) -> bool:
         return bool(self._link_transmissao)
 
     def _formatar_detalhes(self) -> str:
-        return self.__repr__().replace("Transmissão ao Vivo: Sim", f"Transmissão ao Vivo: {self._link_transmissao}", 1)
+        return str(self).replace("Transmissão ao Vivo: Sim", f"Transmissão ao Vivo: {self._link_transmissao}", 1)
 
     def _estimar_custo(self) -> float:
         return self._quantidade_artistas * self._custo_artista

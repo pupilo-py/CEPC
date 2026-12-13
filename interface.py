@@ -232,7 +232,7 @@ class Interface:
     
     def _detalhar_evento(self, evento: Evento, autorizado: bool = False) -> None:
         visualizar_link = isinstance(evento, Musical) and evento.tem_link and autorizado
-        representacao = evento._formatar_detalhes() if visualizar_link else repr(evento)
+        representacao = evento._formatar_detalhes() if visualizar_link else str(evento)
         categoria = evento.__class__.__name__
         detalhes = representacao.replace(f"[{evento.id}]", categoria, 1)
         self._exibir_bloco(categoria, detalhes)

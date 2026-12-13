@@ -39,7 +39,7 @@ class Evento(ABC):
         self._numero_inscricoes: int = 0
         Evento._contador_id += 1
 
-    def __repr__(self) -> str:
+    def __str__(self) -> str:
         retorno  = f"[{self._id}]: {self._titulo}\n"
         retorno += f"Dia: {self._data_realizacao}\n"
         retorno += f"Duração: {self._duracao}h\n"
@@ -99,11 +99,11 @@ class Evento(ABC):
             inscricao.cancelar()
 
     def listar_inscricoes(self) -> str:
-        retorno = ""
-        for inscricao in self._inscricoes.values():
-            if inscricao.ativa:
-                retorno += repr(inscricao)
-        return retorno
+        return "".join(
+            str(inscricao)
+            for inscricao in self._inscricoes.values()
+            if inscricao.ativa
+        )
 
     def _incrementar_inscricoes(self) -> None:
         if self._numero_inscricoes < self._capacidade_maxima:

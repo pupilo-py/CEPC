@@ -39,7 +39,7 @@ class Inscricao:
         self._ativa: bool = True
         self._evento.cadastrar_inscricao(self)
 
-    def __repr__(self) -> str:
+    def __str__(self) -> str:
         status = "Ativa" if self._ativa else "Cancelada"
         retorno  = f"\n\nInscrição #{self._id} [{status}]\n"
         retorno += f"- {self._evento.__class__.__name__}: [{self._evento.id}] {self._evento.titulo}\n"

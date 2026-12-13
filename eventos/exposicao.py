@@ -27,8 +27,8 @@ class Exposicao(Evento):
         self._quantidade_salas = quantidade_salas
         self._quantidade_obras = quantidade_obras
 
-    def __repr__(self) -> str:
-        retorno = super().__repr__()
+    def __str__(self) -> str:
+        retorno = super().__str__()
         retorno += f"Salas para Exposição: {self._quantidade_salas}\n"
         retorno += f"Obras em Exposição: {self._quantidade_obras}"
         return retorno

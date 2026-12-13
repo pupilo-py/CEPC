@@ -32,7 +32,7 @@ class Participante:
         if not usuario or not dominio or "." not in dominio:
             raise ValueError("O e-mail do participante deve ser válido.")
 
-        digitos_telefone = "".join(ch for ch in telefone if ch.isdigit())
+        digitos_telefone = "".join(digito for digito in telefone if digito.isdigit())
         if not telefone or len(digitos_telefone) < 8:
             raise ValueError("O telefone do participante deve ser válido.")
 
@@ -42,7 +42,7 @@ class Participante:
         self._telefone = telefone
         self._inscricoes: dict[int, Inscricao] = {}
 
-    def __repr__(self) -> str:
+    def __str__(self) -> str:
         retorno  = f"\n[{self._id}]: {self._nome}\n\n"
         retorno += f"- Contatos:\n"
         retorno += f"   > Email: {self._email}\n"
@@ -70,11 +70,11 @@ class Participante:
         return self._inscricoes
 
     def listar_inscricoes(self) -> str:
-        retorno = ""
-        for inscricao in self._inscricoes.values():
-            if inscricao.ativa:
-                retorno += repr(inscricao)
-        return retorno
+        return "".join(
+            str(inscricao)
+            for inscricao in self._inscricoes.values()
+            if inscricao.ativa
+        )
 
     def realizar_inscricao(self, evento: Evento) -> None:
         if not evento.possui_vagas():

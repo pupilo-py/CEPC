@@ -15,12 +15,10 @@ class RepositorioParticipantes:
         self._participantes[participante.id] = participante
 
     def listar_participantes(self) -> str:
-        retorno = ""
-        
-        for participante in self._participantes.values():
-            retorno += repr(participante)
-
-        return retorno
+        return "".join(
+            str(participante)
+            for participante in self._participantes.values()
+        )
 
     def buscar_participante(self, id: int) -> Participante | None:
         return self._participantes.get(id)

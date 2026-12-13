@@ -28,11 +28,10 @@ class CatalogoEventos:
         if not eventos_ordenados:
             return "\nNenhum evento cadastrado."
         
-        retorno = ""
-        for evento in eventos_ordenados:
-            retorno += f"[{evento.__class__.__name__}] {repr(evento)}\n\n"
-
-        return retorno
+        return "\n\n".join(
+            f"[{type(evento).__name__}] {evento}"
+            for evento in eventos_ordenados
+        )
 
     def buscar_evento(self, id: int) -> Evento | None:
         for subdicionario in self._eventos.values():

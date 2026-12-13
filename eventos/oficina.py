@@ -34,8 +34,8 @@ class Oficina(Evento):
         self._nome_instrutor = nome_instrutor
         self._horas_atividades_praticas = horas_atividades_praticas
 
-    def __repr__(self) -> str:
-        retorno = super().__repr__()
+    def __str__(self) -> str:
+        retorno = super().__str__()
         retorno += f"Tema: {self._tema}\n"
         retorno += f"Instrutor: {self._nome_instrutor}\n"
         retorno += f"Horas de Atividades Práticas: {self._horas_atividades_praticas}h"
