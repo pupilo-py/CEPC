@@ -14,8 +14,8 @@ O CEPC é uma aplicação de terminal para gerenciamento de eventos culturais. O
 | Git | Controle de versões do projeto. |
 | GitHub Desktop | Gerenciamento local do repositório e das operações de versionamento. |
 | GitHub | Hospedagem do repositório remoto e sincronização do projeto. |
-| PlantUML | Elaboração dos diagramas UML. |
-| Google Gemini | Apoio na identificação de funcionalidades e atividades pendentes. |
+| PlantUML | Elaboração dos diagramas UML e sequenciais. |
+| Google Gemini | Apoio na resolução de dúvidas e identificação de questões pendentes. |
 | ChatGPT | Apoio na avaliação do projeto. |
 
 ### 1.2. Organização do trabalho compartilhado
@@ -154,12 +154,15 @@ CEPC/
 │   ├── catalogo_eventos.py
 │   └── repositorio_participantes.py
 ├── documentos/
-│   ├── cepc_uml.puml
-│   ├── CEPC_UML.svg
-│   ├── CEPC_UML.png
 │   ├── 01.enunciado.pdf
 │   ├── 02.backlog.pdf
-│   └── 03.historias.pdf
+│   ├── 03.historias.pdf
+│   ├── diagrama_classes.puml
+│   ├── diagrama_sequencial_administrador.puml
+│   ├── diagrama_sequencial_participante.puml
+|   ├── diagrama_sequencial_visitante.puml
+│   ├── diagramas.pdf
+│   └── historico_desenvolvimento.pdf
 ├── inscricao.py
 ├── interface.py
 ├── main.py
