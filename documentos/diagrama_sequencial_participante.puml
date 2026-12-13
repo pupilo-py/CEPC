@@ -1,0 +1,114 @@
+@startuml CEPC_Sequencia_Participante
+' Fluxo implementado em Interface._menu_participante(),
+' Participante.realizar_inscricao(), Inscricao.__init__() e Evento.cadastrar_inscricao().
+title CEPC — Participante: realizar inscrição em evento
+
+skinparam backgroundColor #000000
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #F5F5F5
+skinparam ArrowFontColor #FFFFFF
+skinparam LifeLineBorderColor #F5F5F5
+skinparam LifeLineBackgroundColor #111111
+skinparam ParticipantBorderColor #F5F5F5
+skinparam ParticipantBackgroundColor #111111
+skinparam ParticipantFontColor #FFFFFF
+skinparam ActorBorderColor #F5F5F5
+skinparam ActorBackgroundColor #111111
+skinparam ActorFontColor #FFFFFF
+skinparam SequenceGroupBorderColor #BDBDBD
+skinparam SequenceGroupBodyBackgroundColor #101010
+skinparam SequenceGroupHeaderFontColor #FFFFFF
+skinparam NoteBackgroundColor #151515
+skinparam NoteBorderColor #D0D0D0
+skinparam NoteFontColor #FFFFFF
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 90
+
+autonumber
+actor "Participante\n(usuário)" as Usuario
+participant "Interface" as Interface
+participant "RepositorioParticipantes" as Repositorio
+participant "CatalogoEventos" as Catalogo
+participant "Participante\n(entidade)" as Participante
+participant "Evento" as Evento
+
+Usuario -> Interface: selecionar perfil Participante
+Interface -> Usuario: solicitar código do participante
+Usuario -> Interface: informar código
+Interface -> Repositorio: buscar_participante(codigo)
+Repositorio -> Repositorio: consultar _participantes[codigo]
+Repositorio --> Interface: participante ou None
+
+alt participante não encontrado
+    Interface --> Usuario: informar que o participante não foi encontrado
+    note over Interface, Usuario
+      A interface oferece a possibilidade de solicitar
+      o cadastro administrativo do participante.
+    end note
+else participante encontrado
+    Interface --> Usuario: exibir menu do participante
+    Usuario -> Interface: selecionar "Inscrever-se em Evento"
+    Interface -> Usuario: solicitar ID do evento
+    Usuario -> Interface: informar ID do evento
+
+    Interface -> Catalogo: buscar_evento(id_evento)
+    Catalogo -> Catalogo: procurar ID nos dicionários por categoria
+    Catalogo --> Interface: evento ou None
+
+    alt evento não encontrado
+        Interface --> Usuario: informar que o evento não foi encontrado
+    else evento encontrado
+        Interface -> Participante: realizar_inscricao(evento)
+        activate Participante
+        Participante -> Evento: possui_vagas()
+        Evento -> Evento: vagas_disponiveis()
+        Evento --> Participante: resultado da disponibilidade
+
+        alt não há vagas disponíveis
+            Participante --> Interface: lançar ValueError
+            Interface --> Usuario: informar que não há vagas disponíveis
+        else há vagas disponíveis
+            Participante -> Participante: esta_inscrito(evento)
+
+            alt já existe inscrição ativa
+                Participante --> Interface: lançar ValueError
+                Interface --> Usuario: informar que já existe inscrição ativa
+            else não existe inscrição ativa
+                create participant Inscricao
+                Participante -> Inscricao: <<create>>(self, evento, date.today())
+                activate Inscricao
+                Inscricao -> Inscricao: validar participante, evento e data
+                Inscricao -> Inscricao: inicializar inscrição como ativa
+                Inscricao -> Evento: cadastrar_inscricao(self)
+                activate Evento
+                Evento -> Evento: verificar inscrição ativa e disponibilidade
+                Evento -> Inscricao: definir_id()
+                Inscricao --> Evento: identificador da inscrição
+                Evento -> Evento: armazenar inscrição no dicionário
+                Evento -> Evento: incrementar ocupação
+                Evento --> Inscricao: registro realizado
+                deactivate Evento
+                Inscricao --> Participante: retornar da construção
+                deactivate Inscricao
+
+                Participante -> Evento: consultar registro em evento.inscricoes
+                Evento --> Participante: inscrição encontrada
+                Participante -> Participante: registrar em _inscricoes[evento.id]
+                Participante --> Interface: inscrição concluída
+                Interface --> Usuario: confirmar inscrição realizada
+            end
+        end
+        deactivate Participante
+    end
+end
+
+note over Participante, Evento
+  O participante mantém sua referência à inscrição
+  indexada pelo ID do evento. O evento mantém a inscrição
+  indexada pelo ID próprio da inscrição e atualiza a ocupação.
+end note
+
+@enduml

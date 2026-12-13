@@ -1,0 +1,76 @@
+@startuml CEPC_Sequencia_Visitante
+' Fluxo implementado em Interface._menu_visitante(),
+' CatalogoEventos.listar_eventos()/buscar_evento() e Interface._detalhar_evento().
+title CEPC — Visitante: consultar eventos
+
+skinparam backgroundColor #000000
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #F5F5F5
+skinparam ArrowFontColor #FFFFFF
+skinparam LifeLineBorderColor #F5F5F5
+skinparam LifeLineBackgroundColor #111111
+skinparam ParticipantBorderColor #F5F5F5
+skinparam ParticipantBackgroundColor #111111
+skinparam ParticipantFontColor #FFFFFF
+skinparam ActorBorderColor #F5F5F5
+skinparam ActorBackgroundColor #111111
+skinparam ActorFontColor #FFFFFF
+skinparam SequenceGroupBorderColor #BDBDBD
+skinparam SequenceGroupBodyBackgroundColor #101010
+skinparam SequenceGroupHeaderFontColor #FFFFFF
+skinparam NoteBackgroundColor #151515
+skinparam NoteBorderColor #D0D0D0
+skinparam NoteFontColor #FFFFFF
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 90
+
+autonumber
+actor Visitante
+participant "Interface" as Interface
+participant "CatalogoEventos" as Catalogo
+participant "Evento consultado\n(Exposicao, Musical ou Oficina)" as Evento
+
+Visitante -> Interface: selecionar perfil Visitante
+Interface --> Visitante: exibir menu do visitante
+
+alt listar programação
+    Visitante -> Interface: selecionar "Listar Eventos"
+    Interface -> Catalogo: listar_eventos()
+    activate Catalogo
+    Catalogo -> Catalogo: reunir eventos cadastrados
+    Catalogo -> Catalogo: ordenar por data_realizacao e ID
+    loop para cada evento listado
+        Catalogo -> Evento: obter representação textual (str(evento))
+        Evento --> Catalogo: representação do evento
+    end
+    Catalogo --> Interface: texto com a programação
+    deactivate Catalogo
+    Interface --> Visitante: exibir lista de eventos
+
+else consultar detalhes de um evento
+    Visitante -> Interface: selecionar "Detalhar Evento"
+    Interface -> Visitante: solicitar ID do evento
+    Visitante -> Interface: informar ID do evento
+    Interface -> Catalogo: buscar_evento(id_evento)
+    Catalogo -> Catalogo: procurar ID nos dicionários por categoria
+    Catalogo --> Interface: evento ou None
+
+    alt evento não encontrado
+        Interface --> Visitante: informar que o evento não foi encontrado
+    else evento encontrado
+        Interface -> Interface: _detalhar_evento(evento, autorizado=False)
+        Interface -> Evento: obter representação textual (str(evento))
+        Evento --> Interface: detalhes do evento
+        Interface --> Visitante: exibir detalhes
+        note over Interface, Evento
+          No acesso de Visitante, autorizado=False.
+          Para eventos Musicais, a representação informa
+          que existe transmissão, mas não revela o endereço.
+        end note
+    end
+end
+
+@enduml

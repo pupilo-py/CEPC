@@ -1,0 +1,87 @@
+@startuml CEPC_Sequencia_Administrador
+' Fluxo implementado em Interface._menu_administrador() e Interface._cadastrar_evento().
+title CEPC — Administrador: cadastrar evento
+
+skinparam backgroundColor #000000
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #F5F5F5
+skinparam ArrowFontColor #FFFFFF
+skinparam LifeLineBorderColor #F5F5F5
+skinparam LifeLineBackgroundColor #111111
+skinparam ParticipantBorderColor #F5F5F5
+skinparam ParticipantBackgroundColor #111111
+skinparam ParticipantFontColor #FFFFFF
+skinparam ActorBorderColor #F5F5F5
+skinparam ActorBackgroundColor #111111
+skinparam ActorFontColor #FFFFFF
+skinparam SequenceGroupBorderColor #BDBDBD
+skinparam SequenceGroupBodyBackgroundColor #101010
+skinparam SequenceGroupHeaderFontColor #FFFFFF
+skinparam NoteBackgroundColor #151515
+skinparam NoteBorderColor #D0D0D0
+skinparam NoteFontColor #FFFFFF
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 90
+
+autonumber
+actor Administrador
+participant "Interface" as Interface
+participant "Tipo de evento\n(Exposicao, Musical ou Oficina)" as TipoEvento
+participant "Evento (classe-base)" as EventoBase
+participant "CatalogoEventos" as Catalogo
+
+Administrador -> Interface: selecionar perfil Administrador
+Interface -> Administrador: solicitar senha
+Administrador -> Interface: informar senha
+Interface -> Interface: _autorizar_administrador()
+
+alt senha válida
+    Interface --> Administrador: exibir menu administrativo
+    Administrador -> Interface: selecionar "Cadastrar Evento"
+    Interface -> Administrador: apresentar categorias disponíveis
+    Administrador -> Interface: selecionar categoria
+
+    Interface -> Administrador: solicitar título, data, duração, capacidade\ne atributos específicos da categoria
+    Administrador -> Interface: informar dados do evento
+
+    Interface -> TipoEvento: instanciar(título, data, atributos específicos,\nduração, capacidade)
+    activate TipoEvento
+    TipoEvento -> EventoBase: super().__init__(título, data, duração, capacidade)
+    activate EventoBase
+    EventoBase -> EventoBase: validar atributos comuns
+    EventoBase -> EventoBase: gerar identificador sequencial
+    EventoBase --> TipoEvento: inicialização da classe-base concluída
+    deactivate EventoBase
+    TipoEvento -> TipoEvento: validar e inicializar atributos específicos
+    note right of EventoBase
+      O identificador é gerado automaticamente
+      no construtor da classe-base Evento.
+      A interface não solicita um código
+      de evento ao administrador.
+    end note
+    TipoEvento --> Interface: novo_evento
+    deactivate TipoEvento
+
+    Interface -> Catalogo: cadastrar_evento(novo_evento)
+    activate Catalogo
+    Catalogo -> Catalogo: _id_existe(evento.id)
+
+    alt identificador já cadastrado
+        Catalogo --> Interface: lançar ValueError
+        Interface --> Administrador: exibir erro de cadastro
+    else identificador disponível
+        Catalogo -> Catalogo: obter/criar dicionário da categoria
+        Catalogo -> Catalogo: armazenar evento pelo identificador
+        Catalogo --> Interface: cadastro concluído
+        Interface --> Administrador: confirmar cadastro e informar ID
+    end
+    deactivate Catalogo
+
+else senha inválida ou acesso cancelado
+    Interface --> Administrador: negar acesso administrativo
+end
+
+@enduml
