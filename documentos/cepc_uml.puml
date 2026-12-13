@@ -1,0 +1,197 @@
+@startuml CEPC_UML
+' Diagrama de classes do CEPC
+left to right direction
+skinparam backgroundColor #000000
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype polyline
+skinparam defaultFontName Arial
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowFontColor #FFFFFF
+skinparam ArrowFontSize 12
+skinparam ArrowFontStyle bold
+skinparam ArrowThickness 1.5
+skinparam class {
+  BackgroundColor #111111
+  BorderColor #F5F5F5
+  ArrowColor #F5F5F5
+  FontColor #FFFFFF
+}
+skinparam package {
+  BorderColor #BDBDBD
+  FontColor #FFFFFF
+  BackgroundColor #000000
+}
+
+package "eventos" {
+  abstract class Evento {
+    {static} - _contador_id: int
+    - _id: int
+    - _titulo: str
+    - _data_realizacao: date
+    - _duracao: int
+    - _capacidade_maxima: int
+    - _inscricoes: dict[int, Inscricao]
+    - _numero_inscricoes: int
+    --
+    + id: int {property}
+    + titulo: str {property}
+    + data_realizacao: date {property}
+    + duracao: int {property}
+    + capacidade_maxima: int {property}
+    + inscricoes: dict[int, Inscricao] {property}
+    + numero_inscricoes: int {property}
+    + custo_estimado: float {property}
+    + vagas_disponiveis(): int
+    + possui_vagas(): bool
+    + cadastrar_inscricao(inscricao: Inscricao): None
+    + cancelar_inscricao(inscricao_id: int): None
+    + listar_inscricoes(): str
+    # _incrementar_inscricoes(): None
+    + decrementar_inscricoes(): None
+    {abstract} # _estimar_custo(): float
+  }
+  class Exposicao {
+    {static} - _custo_sala: float
+    {static} - _custo_obra: float
+    - _quantidade_salas: int
+    - _quantidade_obras: int
+    --
+    + quantidade_salas: int {property}
+    + quantidade_obras: int {property}
+    # _estimar_custo(): float
+  }
+  class Musical {
+    {static} - _custo_artista: float
+    - _estilo_musical: str
+    - _quantidade_artistas: int
+    - _link_transmissao: str
+    --
+    + estilo_musical: str {property}
+    + quantidade_artistas: int {property}
+    + tem_link: bool {property}
+    - _formatar_detalhes(): str
+    # _estimar_custo(): float
+  }
+  class Oficina {
+    {static} - _custo_hora_atividade_pratica: float
+    - _tema: str
+    - _nome_instrutor: str
+    - _horas_atividades_praticas: int
+    --
+    + tema: str {property}
+    + nome_instrutor: str {property}
+    + horas_atividades_praticas: int {property}
+    # _estimar_custo(): float
+  }
+}
+
+package "dominio" {
+  class Participante {
+    - _id: int
+    - _nome: str
+    - _email: str
+    - _telefone: str
+    - _inscricoes: dict[int, Inscricao]
+    --
+    + id: int {property}
+    + nome: str {property}
+    + email: str {property}
+    + telefone: str {property}
+    + inscricoes: dict[int, Inscricao] {property}
+    + listar_inscricoes(): str
+    + realizar_inscricao(evento: Evento): None
+    + cancelar_inscricao(evento: Evento): None
+    + esta_inscrito(evento: Evento): bool
+  }
+  class Inscricao {
+    {static} - _contador_id: int
+    - _id: int | None
+    - _participante: Participante
+    - _evento: Evento
+    - _data_inscricao: date
+    - _ativa: bool
+    --
+    + id: int | None {property}
+    + participante: Participante {property}
+    + evento: Evento {property}
+    + data_inscricao: date {property}
+    + ativa: bool {property}
+    + definir_id(): int
+    + cancelar(): None
+  }
+}
+
+package "repositorios" {
+  class CatalogoEventos {
+    - _eventos: dict[str, dict[int, Evento]]
+    --
+    - _id_existe(id: int): bool
+    + cadastrar_evento(evento: Evento): None
+    + listar_eventos(): str
+    + buscar_evento(id: int): Evento | None
+  }
+  class RepositorioParticipantes {
+    - _participantes: dict[int, Participante]
+    --
+    - _id_existe(id: int): bool
+    + cadastrar_participante(participante: Participante): None
+    + listar_participantes(): str
+    + buscar_participante(id: int): Participante | None
+  }
+}
+
+class Interface {
+  {static} - _menu: dict[str, tuple[str]]
+  {static} - _tipos_eventos: dict[int, type[Evento]]
+  - _catalogo: CatalogoEventos
+  - _participantes: RepositorioParticipantes
+  - _senha: str
+  --
+  + iniciar_sessao(): None
+  - _menu_administrador(): None
+  - _menu_participante(participante: Participante): None
+  - _menu_visitante(): None
+  - _autorizar_administrador(): bool
+  - _cadastrar_evento(tipo_evento: int): None
+  - _detalhar_evento(evento: Evento, autorizado: bool = False): None
+  - _cadastrar_participante(codigo: int | None = None): None
+  - _ler_inteiro(mensagem: str): int
+  - _formatar_menu(): str
+  - _exibir_bloco(): None
+}
+
+' Herança: subclasses especializam Evento.
+Evento <|-- Exposicao
+Evento <|-- Musical
+Evento <|-- Oficina
+
+' Associações independentes entre Inscricao e as entidades referenciadas.
+Evento "1" -- "0..*" Inscricao : inscrições / evento
+Participante "1" -- "0..*" Inscricao : inscrições / participante
+
+' Repositórios mantêm os registros sob sua responsabilidade (composição no modelo de domínio).
+CatalogoEventos "1" *-- "0..*" Evento : eventos cadastrados
+RepositorioParticipantes "1" *-- "0..*" Participante : participantes cadastrados
+
+' A Interface utiliza os dois repositórios, sem controlar seus ciclos de vida.
+Interface "1" --> "1" CatalogoEventos : utiliza
+Interface "1" --> "1" RepositorioParticipantes : utiliza
+
+skinparam note {
+  BackgroundColor #151515
+  BorderColor #D0D0D0
+  FontColor #FFFFFF
+}
+note bottom of Inscricao
+  O cancelamento altera ativa para false.
+  O registro permanece nos dicionários,
+  mas deixa de contar como vaga ocupada.
+end note
+
+note bottom of Interface
+  Administrador, Participante e Visitante são
+  perfis/modos de acesso, não classes do domínio.
+end note
+@enduml
