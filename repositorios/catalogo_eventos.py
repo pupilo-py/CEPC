@@ -28,9 +28,9 @@ class CatalogoEventos:
         if not eventos_ordenados:
             return "\nNenhum evento cadastrado."
         
-        retorno = "\n"
+        retorno = ""
         for evento in eventos_ordenados:
-            retorno += f"[{evento.__class__.__name__}] {repr(evento)}\n"
+            retorno += f"[{evento.__class__.__name__}] {repr(evento)}\n\n"
 
         return retorno
 

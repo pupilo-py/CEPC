@@ -38,7 +38,7 @@ class Oficina(Evento):
         retorno = super().__repr__()
         retorno += f"Tema: {self._tema}\n"
         retorno += f"Instrutor: {self._nome_instrutor}\n"
-        retorno += f"Horas de Atividades Práticas: {self._horas_atividades_praticas}"
+        retorno += f"Horas de Atividades Práticas: {self._horas_atividades_praticas}h"
         return retorno
 
     @property
