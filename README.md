@@ -145,14 +145,6 @@ Os valores são estimativas calculadas com base nos atributos específicos de ca
 
 ```text
 CEPC/
-├── eventos/
-│   ├── evento.py
-│   ├── exposicao.py
-│   ├── musical.py
-│   └── oficina.py
-├── repositorios/
-│   ├── catalogo_eventos.py
-│   └── repositorio_participantes.py
 ├── documentos/
 │   ├── 01.enunciado.pdf
 │   ├── 02.backlog.pdf
@@ -162,7 +154,21 @@ CEPC/
 │   ├── diagrama_sequencial_participante.puml
 |   ├── diagrama_sequencial_visitante.puml
 │   ├── diagramas.pdf
-│   └── historico_desenvolvimento.pdf
+│   ├── historico_desenvolvimento.pdf
+│   └── resultado_testes.txt
+├── eventos/
+│   ├── evento.py
+│   ├── exposicao.py
+│   ├── musical.py
+│   └── oficina.py
+├── repositorios/
+│   ├── catalogo_eventos.py
+│   └── repositorio_participantes.py
+├── testes/
+│   ├── __init__.py
+│   ├── test_eventos.py
+│   ├── test_inscricoes.py
+│   └── test_repositorios.py
 ├── inscricao.py
 ├── interface.py
 ├── main.py

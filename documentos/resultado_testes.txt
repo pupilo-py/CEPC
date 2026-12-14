@@ -1,0 +1,28 @@
+test_criar_exposicao (testes.test_eventos.TestEventos.test_criar_exposicao) ... ok
+test_criar_musical (testes.test_eventos.TestEventos.test_criar_musical) ... ok
+test_criar_oficina (testes.test_eventos.TestEventos.test_criar_oficina) ... ok
+test_custo_exposicao (testes.test_eventos.TestEventos.test_custo_exposicao) ... ok
+test_custo_musical (testes.test_eventos.TestEventos.test_custo_musical) ... ok
+test_custo_oficina (testes.test_eventos.TestEventos.test_custo_oficina) ... ok
+test_rejeitar_capacidade_negativa (testes.test_eventos.TestEventos.test_rejeitar_capacidade_negativa) ... ok
+test_rejeitar_titulo_vazio (testes.test_eventos.TestEventos.test_rejeitar_titulo_vazio) ... ok
+test_cancelar_inscricao (testes.test_inscricoes.TestInscricoes.test_cancelar_inscricao) ... ok
+test_impedir_inscricao_duplicada (testes.test_inscricoes.TestInscricoes.test_impedir_inscricao_duplicada) ... ok
+test_impedir_inscricao_sem_vagas (testes.test_inscricoes.TestInscricoes.test_impedir_inscricao_sem_vagas) ... ok
+test_liberar_vaga_apos_cancelamento (testes.test_inscricoes.TestInscricoes.test_liberar_vaga_apos_cancelamento) ... ok
+test_nova_inscricao_apos_cancelamento (testes.test_inscricoes.TestInscricoes.test_nova_inscricao_apos_cancelamento) ... ok
+test_realizar_inscricao (testes.test_inscricoes.TestInscricoes.test_realizar_inscricao) ... ok
+test_registrar_inscricao_no_evento (testes.test_inscricoes.TestInscricoes.test_registrar_inscricao_no_evento) ... ok
+test_rejeitar_data_posterior_ao_evento (testes.test_inscricoes.TestInscricoes.test_rejeitar_data_posterior_ao_evento) ... ok
+test_buscar_evento_inexistente (testes.test_repositorios.TestRepositorios.test_buscar_evento_inexistente) ... ok
+test_buscar_participante_inexistente (testes.test_repositorios.TestRepositorios.test_buscar_participante_inexistente) ... ok
+test_cadastrar_evento (testes.test_repositorios.TestRepositorios.test_cadastrar_evento) ... ok
+test_cadastrar_participante (testes.test_repositorios.TestRepositorios.test_cadastrar_participante) ... ok
+test_impedir_evento_duplicado (testes.test_repositorios.TestRepositorios.test_impedir_evento_duplicado) ... ok
+test_impedir_participante_duplicado (testes.test_repositorios.TestRepositorios.test_impedir_participante_duplicado) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.001s
+
+OK
+Finished running tests!
