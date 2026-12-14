@@ -149,6 +149,7 @@ CEPC/
 │   ├── 01.enunciado.pdf
 │   ├── 02.backlog.pdf
 │   ├── 03.historias.pdf
+│   ├── cepc_product_backlog.pdf
 │   ├── diagrama_classes.puml
 │   ├── diagrama_sequencial_administrador.puml
 │   ├── diagrama_sequencial_participante.puml
