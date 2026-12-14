@@ -16,7 +16,7 @@ O CEPC é uma aplicação de terminal para gerenciamento de eventos culturais. O
 | GitHub | Hospedagem do repositório remoto e sincronização do projeto. |
 | PlantUML | Elaboração dos diagramas UML e sequenciais. |
 | Google Gemini | Apoio na resolução de dúvidas e identificação de questões pendentes. |
-| ChatGPT | Apoio na avaliação do projeto. |
+| ChatGPT | Apoio na avaliação do projeto e produção de testes automatizados. |
 
 ### 1.2. Organização do trabalho compartilhado
 
